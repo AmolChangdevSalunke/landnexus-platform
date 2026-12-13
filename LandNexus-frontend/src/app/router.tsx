@@ -5,7 +5,7 @@ import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage'
 import { ProtectedRoute } from '../features/auth/ProtectedRoute'
 import { RequirePermission } from '../features/auth/RequirePermission'
 import { NoAccessPage } from '../features/auth/NoAccessPage'
-import { MyWorkPage } from '../features/myWork/MyWorkPage'
+import { RootEntry } from '../features/landing/RootEntry'
 import { NotificationListPage } from '../features/notifications/NotificationListPage'
 import { ProjectDetailsPage } from '../features/projects/ProjectDetailsPage'
 import { ProjectEditPage } from '../features/projects/ProjectEditPage'
@@ -58,13 +58,12 @@ import { PERMISSION, PROPOSAL_READ_ANY } from '../utils/permissions'
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<RootEntry />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route index element={<MyWorkPage />} />
-
           <Route
             path="proposals"
             element={

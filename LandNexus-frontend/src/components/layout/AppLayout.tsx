@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 import { cn } from '../../utils/cn'
 
-export function AppLayout() {
+export function AppLayout({ children }: { children?: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const location = useLocation()
@@ -54,7 +54,7 @@ export function AppLayout() {
           />
         </div>
         <main id="main-content" className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0">
-          <Outlet />
+          {children ?? <Outlet />}
         </main>
         <footer className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-2 px-4 pb-6 pt-2 text-xs text-slate-500 sm:px-6 lg:px-8 print:hidden">
           <span>LandNexus · Unified Digital Land Acquisition Platform</span>

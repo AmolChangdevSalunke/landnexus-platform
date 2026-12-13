@@ -49,6 +49,15 @@ npm run build    # strict TypeScript build + production bundle
 npm run preview  # serve the production bundle
 ```
 
+## Public landing page
+
+`/` is a public marketing page for anonymous visitors. It explains the workflow,
+platform modules, accountability controls and the roles the platform serves, with
+sign-in calls to action. Authenticated users continue to see **My work** at `/`, so
+existing links and the navigation contract are unchanged. The page lives in
+`src/features/landing/` and does not call the backend or display invented operational
+data.
+
 ## What Phase F1 contains
 
 - Real login, session restore and logout against `/auth/login`, `/auth/refresh`,

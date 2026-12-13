@@ -5,6 +5,7 @@ import { cn } from '../../utils/cn'
 export type ButtonVariant =
   | 'primary'
   | 'secondary'
+  | 'brand'
   | 'outline'
   | 'ghost'
   | 'danger'
@@ -21,6 +22,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-blue-600 text-white hover:bg-blue-700 disabled:hover:bg-blue-600',
   secondary: 'bg-navy-900 text-white hover:bg-navy-800 disabled:hover:bg-navy-900',
+  brand: 'bg-forest-700 text-white hover:bg-forest-800 disabled:hover:bg-forest-700',
   outline:
     'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:hover:bg-white',
   ghost: 'text-slate-700 hover:bg-slate-100 disabled:hover:bg-transparent',
